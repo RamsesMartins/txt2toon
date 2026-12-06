@@ -12,3 +12,8 @@ elenco/*
 !src/data/.gitkeep
 !public/.gitkeep
 !elenco/global.json
+
+# História de exemplo (O Cavalo de Troia)
+!historias/cavalo-de-troia.txt
+!src/data/cavalo-de-troia.json
+!elenco/cavalo-de-troia.json

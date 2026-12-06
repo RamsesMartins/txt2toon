@@ -1,0 +1,961 @@
+{
+ "titulo": "O Cavalo de Troia",
+ "cenas": [
+  {
+   "id": "01-cerco",
+   "titulo": "O cerco",
+   "narracao": "Durante dez anos, os gregos cercaram Troia. As muralhas eram altas demais, e ninguém via como vencer.",
+   "mood": "dia nublado, cinza e ocre, cansaço de guerra",
+   "duracao": 8,
+   "horizonte": 1100,
+   "ceu": [
+    "#6b7a99",
+    "#b0a6a0",
+    "#e6d2b0"
+   ],
+   "camera": {
+    "zoomFrom": 1,
+    "zoomTo": 1.1,
+    "panX": -40
+   },
+   "layers": [
+    {
+     "type": "nuvem",
+     "x": 260,
+     "y": 380,
+     "props": {
+      "cor": "#c9c3c4",
+      "w": 420
+     },
+     "motion": {
+      "to": {
+       "x": 340
+      }
+     }
+    },
+    {
+     "type": "nuvem",
+     "x": 820,
+     "y": 560,
+     "props": {
+      "cor": "#d2c6c0",
+      "w": 340
+     },
+     "motion": {
+      "to": {
+       "x": 740
+      }
+     }
+    },
+    {
+     "type": "montanha",
+     "x": 220,
+     "y": 1100,
+     "props": {
+      "w": 800,
+      "h": 340,
+      "cor": "#8a8a9a",
+      "prof": 0.6
+     }
+    },
+    {
+     "type": "colinas",
+     "x": 540,
+     "y": 1100,
+     "props": {
+      "w": 1200,
+      "h": 200,
+      "cor": "#9a9a78",
+      "prof": 0.5,
+      "camadas": 2,
+      "seed": 4
+     }
+    },
+    {
+     "type": "bosque",
+     "x": 760,
+     "y": 1100,
+     "props": {
+      "w": 700,
+      "n": 7,
+      "h": 200,
+      "cor": "#6f7a5a",
+      "prof": 0.4,
+      "tipo": "pinheiro",
+      "seed": 2
+     }
+    },
+    {
+     "type": "bruma",
+     "x": 0,
+     "y": 1090,
+     "props": {
+      "h": 220,
+      "alpha": 0.45
+     }
+    },
+    {
+     "type": "chao",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#a58d62",
+      "cor2": "#5a4a32",
+      "h": 900,
+      "detalhe": true,
+      "seed": 3
+     }
+    },
+    {
+     "type": "grama",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#8a8a52",
+      "prof": 0.3,
+      "n": 22
+     }
+    },
+    {
+     "type": "muralha",
+     "x": 520,
+     "y": 1130,
+     "scale": 1.05,
+     "props": {
+      "chamas": false
+     }
+    },
+    {
+     "ator": "ODISSEU",
+     "x": 880,
+     "y": 1310,
+     "scale": 1.8,
+     "flip": true,
+     "props": {
+      "pose": "olhando"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "dust",
+     "count": 30,
+     "color": "#e6d2b0"
+    }
+   ]
+  },
+  {
+   "id": "02-ideia",
+   "titulo": "A ideia",
+   "voz": "02-ideia",
+   "narracao": "Então Odisseu teve uma ideia: construir um cavalo gigante de madeira, oco por dentro.",
+   "mood": "fim de tarde dourado, inspiração",
+   "duracao": 6,
+   "horizonte": 1100,
+   "ceu": [
+    "#4a4a7a",
+    "#d98a5a",
+    "#ffd9a0"
+   ],
+   "camera": {
+    "zoomFrom": 1,
+    "zoomTo": 1.12,
+    "panX": 60
+   },
+   "layers": [
+    {
+     "type": "sol",
+     "x": 200,
+     "y": 940,
+     "props": {
+      "r": 100
+     },
+     "motion": {
+      "from": {
+       "y": 880
+      },
+      "to": {
+       "y": 960
+      }
+     }
+    },
+    {
+     "type": "nuvem",
+     "x": 780,
+     "y": 450,
+     "props": {
+      "cor": "#ffc9a0",
+      "w": 380
+     },
+     "motion": {
+      "to": {
+       "x": 700
+      }
+     }
+    },
+    {
+     "type": "passaros",
+     "x": 0,
+     "y": 0,
+     "props": {
+      "y0": 560,
+      "n": 4,
+      "cor": "#7a4a3a"
+     }
+    },
+    {
+     "type": "montanha",
+     "x": 780,
+     "y": 1100,
+     "props": {
+      "w": 860,
+      "h": 320,
+      "cor": "#8a6a7a",
+      "prof": 0.6
+     }
+    },
+    {
+     "type": "colinas",
+     "x": 540,
+     "y": 1100,
+     "props": {
+      "w": 1200,
+      "h": 180,
+      "cor": "#a58a62",
+      "prof": 0.5,
+      "camadas": 2,
+      "seed": 7
+     }
+    },
+    {
+     "type": "bosque",
+     "x": 250,
+     "y": 1100,
+     "props": {
+      "w": 600,
+      "n": 6,
+      "h": 190,
+      "cor": "#7a7050",
+      "prof": 0.4,
+      "tipo": "redondo",
+      "seed": 5
+     }
+    },
+    {
+     "type": "bruma",
+     "x": 0,
+     "y": 1090,
+     "props": {
+      "h": 200,
+      "alpha": 0.4
+     }
+    },
+    {
+     "type": "chao",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#b0946a",
+      "cor2": "#5a4630",
+      "h": 900,
+      "detalhe": true,
+      "seed": 6
+     }
+    },
+    {
+     "type": "grama",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#98904f",
+      "prof": 0.3,
+      "n": 22
+     }
+    },
+    {
+     "ator": "CAVALO_DE_TROIA",
+     "x": 600,
+     "y": 1300,
+     "scale": 1.6,
+     "motion": {
+      "from": {
+       "scale": 1.45
+      },
+      "to": {
+       "scale": 1.6
+      }
+     }
+    },
+    {
+     "ator": "ODISSEU",
+     "x": 160,
+     "y": 1310,
+     "scale": 1.8,
+     "props": {
+      "pose": "pe"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "dust",
+     "count": 40,
+     "color": "#ffe0b0"
+    }
+   ]
+  },
+  {
+   "id": "03-oferenda",
+   "titulo": "A oferenda",
+   "voz": "02-ideia",
+   "narracao": "Seria uma oferenda aos deuses.",
+   "mood": "close no cavalo, dourado solene",
+   "duracao": 4,
+   "horizonte": 1100,
+   "ceu": [
+    "#3a3a6a",
+    "#c97a5a",
+    "#ffd0a0"
+   ],
+   "camera": {
+    "zoomFrom": 1.15,
+    "zoomTo": 1,
+    "panX": -30
+   },
+   "layers": [
+    {
+     "type": "sol",
+     "x": 820,
+     "y": 900,
+     "props": {
+      "r": 110
+     },
+     "motion": {
+      "from": {
+       "y": 920
+      },
+      "to": {
+       "y": 990
+      }
+     }
+    },
+    {
+     "type": "nuvem",
+     "x": 260,
+     "y": 400,
+     "props": {
+      "cor": "#ffbf98",
+      "w": 360
+     },
+     "motion": {
+      "to": {
+       "x": 330
+      }
+     }
+    },
+    {
+     "type": "montanha",
+     "x": 300,
+     "y": 1100,
+     "props": {
+      "w": 820,
+      "h": 360,
+      "cor": "#80667a",
+      "prof": 0.6
+     }
+    },
+    {
+     "type": "colinas",
+     "x": 540,
+     "y": 1100,
+     "props": {
+      "w": 1200,
+      "h": 200,
+      "cor": "#9a8260",
+      "prof": 0.5,
+      "camadas": 2,
+      "seed": 9
+     }
+    },
+    {
+     "type": "bruma",
+     "x": 0,
+     "y": 1090,
+     "props": {
+      "h": 200,
+      "alpha": 0.4
+     }
+    },
+    {
+     "type": "chao",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#a88a62",
+      "cor2": "#54402c",
+      "h": 900,
+      "detalhe": true,
+      "seed": 8
+     }
+    },
+    {
+     "type": "grama",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#8c8448",
+      "prof": 0.3,
+      "n": 22
+     }
+    },
+    {
+     "ator": "CAVALO_DE_TROIA",
+     "x": 585,
+     "y": 1310,
+     "scale": 1.9,
+     "flip": true
+    }
+   ],
+   "fx": [
+    {
+     "kind": "fireflies",
+     "count": 24,
+     "color": "#ffe9b0"
+    }
+   ]
+  },
+  {
+   "id": "04-esconderijo",
+   "titulo": "A frota finge partir",
+   "narracao": "Os melhores guerreiros se esconderam na barriga do cavalo. O resto da frota ergueu as velas e fingiu ir embora.",
+   "mood": "crepúsculo azul e roxo, tensão silenciosa",
+   "duracao": 8,
+   "horizonte": 980,
+   "ceu": [
+    "#1a2050",
+    "#5a4a8a",
+    "#e8956a"
+   ],
+   "mar": [
+    "#3a5a8a",
+    "#12284a"
+   ],
+   "camera": {
+    "zoomFrom": 1.1,
+    "zoomTo": 1
+   },
+   "layers": [
+    {
+     "type": "lua",
+     "x": 800,
+     "y": 380,
+     "props": {
+      "r": 60
+     }
+    },
+    {
+     "type": "nuvem",
+     "x": 250,
+     "y": 500,
+     "props": {
+      "cor": "#8a76a8",
+      "w": 360
+     },
+     "motion": {
+      "to": {
+       "x": 330
+      }
+     }
+    },
+    {
+     "type": "ilha",
+     "x": 160,
+     "y": 1010,
+     "props": {
+      "w": 320,
+      "h": 110,
+      "cor": "#4a5a6a",
+      "prof": 0.7
+     }
+    },
+    {
+     "type": "bruma",
+     "x": 0,
+     "y": 975,
+     "props": {
+      "h": 140,
+      "alpha": 0.4
+     }
+    },
+    {
+     "type": "mar",
+     "x": 0,
+     "y": 980,
+     "props": {
+      "parte": "fundo",
+      "h": 940
+     }
+    },
+    {
+     "type": "reflexo",
+     "x": 800,
+     "y": 980,
+     "props": {
+      "w": 160,
+      "h": 380
+     }
+    },
+    {
+     "type": "navio",
+     "x": 700,
+     "y": 1090,
+     "scale": 0.6,
+     "motion": {
+      "from": {
+       "x": 620
+      },
+      "to": {
+       "x": 860
+      },
+      "bob": 5
+     }
+    },
+    {
+     "type": "navio",
+     "x": 430,
+     "y": 1250,
+     "scale": 1.4,
+     "motion": {
+      "from": {
+       "x": 380
+      },
+      "to": {
+       "x": 620
+      },
+      "bob": 8
+     }
+    },
+    {
+     "type": "mar",
+     "x": 0,
+     "y": 980,
+     "props": {
+      "parte": "frente",
+      "h": 940
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "stars",
+     "count": 50
+    },
+    {
+     "kind": "spray",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "05-presente",
+   "titulo": "O presente entra na cidade",
+   "narracao": "Ao amanhecer, os troianos viram a praia vazia. Acharam o cavalo e, mesmo avisados do perigo, levaram o presente para dentro das muralhas.",
+   "mood": "amanhecer claro, dourado e rosa, falsa vitória",
+   "duracao": 11,
+   "horizonte": 1100,
+   "ceu": [
+    "#5a7ab0",
+    "#f0b890",
+    "#ffe6b8"
+   ],
+   "camera": {
+    "zoomFrom": 1,
+    "zoomTo": 1.1,
+    "panX": -50
+   },
+   "layers": [
+    {
+     "type": "sol",
+     "x": 760,
+     "y": 1000,
+     "props": {
+      "r": 110
+     },
+     "motion": {
+      "from": {
+       "y": 1040
+      },
+      "to": {
+       "y": 800
+      },
+      "ease": "out"
+     }
+    },
+    {
+     "type": "nuvem",
+     "x": 230,
+     "y": 430,
+     "props": {
+      "cor": "#ffd6b8",
+      "w": 400
+     },
+     "motion": {
+      "to": {
+       "x": 320
+      }
+     }
+    },
+    {
+     "type": "passaros",
+     "x": 0,
+     "y": 0,
+     "props": {
+      "y0": 600,
+      "n": 5,
+      "cor": "#7a5a5a"
+     }
+    },
+    {
+     "type": "montanha",
+     "x": 820,
+     "y": 1100,
+     "props": {
+      "w": 760,
+      "h": 300,
+      "cor": "#9a8aa0",
+      "prof": 0.65
+     }
+    },
+    {
+     "type": "colinas",
+     "x": 540,
+     "y": 1100,
+     "props": {
+      "w": 1200,
+      "h": 180,
+      "cor": "#a8946a",
+      "prof": 0.5,
+      "camadas": 2,
+      "seed": 11
+     }
+    },
+    {
+     "type": "bruma",
+     "x": 0,
+     "y": 1090,
+     "props": {
+      "h": 220,
+      "alpha": 0.45
+     }
+    },
+    {
+     "type": "chao",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#b09468",
+      "cor2": "#5a4630",
+      "h": 900,
+      "detalhe": true,
+      "seed": 10
+     }
+    },
+    {
+     "type": "grama",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#98904f",
+      "prof": 0.3,
+      "n": 22
+     }
+    },
+    {
+     "type": "muralha",
+     "x": 330,
+     "y": 1130,
+     "scale": 1.05,
+     "props": {
+      "chamas": false
+     }
+    },
+    {
+     "ator": "CAVALO_DE_TROIA",
+     "x": 560,
+     "y": 1300,
+     "scale": 1.4,
+     "flip": true,
+     "motion": {
+      "from": {
+       "x": 900
+      },
+      "to": {
+       "x": 500
+      }
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "dust",
+     "count": 40,
+     "color": "#fff0c8"
+    }
+   ]
+  },
+  {
+   "id": "06-noite",
+   "titulo": "A escotilha se abre",
+   "narracao": "De noite, com a cidade adormecida pela festa, a escotilha se abriu. Os guerreiros desceram e abriram os portões da cidade.",
+   "mood": "noite profunda, azul e roxo, silêncio antes do ataque",
+   "duracao": 9,
+   "horizonte": 1100,
+   "ceu": [
+    "#070a22",
+    "#1c2050",
+    "#3a3a78"
+   ],
+   "camera": {
+    "zoomFrom": 1.05,
+    "zoomTo": 1,
+    "panX": 40
+   },
+   "layers": [
+    {
+     "type": "lua",
+     "x": 250,
+     "y": 340,
+     "props": {
+      "r": 70
+     }
+    },
+    {
+     "type": "montanha",
+     "x": 780,
+     "y": 1100,
+     "props": {
+      "w": 880,
+      "h": 340,
+      "cor": "#2a2a58",
+      "prof": 0.6
+     }
+    },
+    {
+     "type": "colinas",
+     "x": 540,
+     "y": 1100,
+     "props": {
+      "w": 1200,
+      "h": 180,
+      "cor": "#2a3052",
+      "prof": 0.5,
+      "camadas": 2,
+      "seed": 13
+     }
+    },
+    {
+     "type": "bruma",
+     "x": 0,
+     "y": 1090,
+     "props": {
+      "h": 220,
+      "alpha": 0.4,
+      "cor": "#2a2a60"
+     }
+    },
+    {
+     "type": "chao",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#2a2a44",
+      "cor2": "#0c0c1c",
+      "h": 900,
+      "detalhe": true,
+      "seed": 12
+     }
+    },
+    {
+     "type": "grama",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#2a3a46",
+      "prof": 0.3,
+      "n": 22
+     }
+    },
+    {
+     "type": "muralha",
+     "x": 560,
+     "y": 1130,
+     "scale": 1.05,
+     "props": {
+      "chamas": false
+     }
+    },
+    {
+     "ator": "CAVALO_DE_TROIA",
+     "x": 450,
+     "y": 1300,
+     "scale": 1.4,
+     "flip": true
+    },
+    {
+     "ator": "ODISSEU",
+     "x": 800,
+     "y": 1310,
+     "scale": 1.8,
+     "props": {
+      "pose": "arco"
+     },
+     "motion": {
+      "from": {
+       "x": 600,
+       "opacity": 0
+      },
+      "to": {
+       "x": 800,
+       "opacity": 1
+      },
+      "delay": 1
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "stars",
+     "count": 80
+    },
+    {
+     "kind": "fireflies",
+     "count": 20,
+     "color": "#a8b8ff"
+    }
+   ]
+  },
+  {
+   "id": "07-queda",
+   "titulo": "A queda de Troia",
+   "narracao": "Troia caiu numa só noite. E até hoje, \"presente de grego\" é um presente que esconde uma armadilha.",
+   "mood": "noite de incêndio, laranja contra roxo, trágico",
+   "duracao": 8,
+   "horizonte": 1100,
+   "ceu": [
+    "#0b0620",
+    "#3a0e3c",
+    "#c2410c"
+   ],
+   "camera": {
+    "zoomFrom": 1,
+    "zoomTo": 1.1,
+    "panX": -60
+   },
+   "layers": [
+    {
+     "type": "lua",
+     "x": 830,
+     "y": 330,
+     "props": {
+      "r": 70
+     }
+    },
+    {
+     "type": "montanha",
+     "x": 780,
+     "y": 1100,
+     "props": {
+      "w": 900,
+      "h": 380,
+      "cor": "#2a1236"
+     }
+    },
+    {
+     "type": "bosque",
+     "x": 540,
+     "y": 1100,
+     "props": {
+      "w": 1100,
+      "n": 9,
+      "h": 240,
+      "cor": "#2a1b3a",
+      "prof": 0.4
+     }
+    },
+    {
+     "type": "bruma",
+     "x": 0,
+     "y": 1090,
+     "props": {
+      "h": 260,
+      "alpha": 0.5,
+      "cor": "#6a2a3a"
+     }
+    },
+    {
+     "type": "chao",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#3a2316",
+      "cor2": "#120a08",
+      "h": 900
+     }
+    },
+    {
+     "type": "grama",
+     "x": 0,
+     "y": 1100,
+     "props": {
+      "cor": "#4a3a28",
+      "prof": 0.3,
+      "n": 22
+     }
+    },
+    {
+     "type": "muralha",
+     "x": 540,
+     "y": 1130,
+     "scale": 1.05,
+     "props": {
+      "chamas": true
+     }
+    },
+    {
+     "ator": "CAVALO_DE_TROIA",
+     "x": 400,
+     "y": 1300,
+     "scale": 1.4,
+     "flip": true
+    },
+    {
+     "ator": "ODISSEU",
+     "x": 840,
+     "y": 1310,
+     "scale": 1.8,
+     "props": {
+      "pose": "pe"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "embers",
+     "count": 90,
+     "color": "#ff9a3c",
+     "seed": 3
+    }
+   ]
+  }
+ ],
+ "elenco": {
+  "ODISSEU": {
+   "asset": "heroi",
+   "descricao": "Odisseu, rei de Ítaca"
+  },
+  "CAVALO_DE_TROIA": {
+   "asset": "cavalo",
+   "descricao": "O cavalo de madeira"
+  }
+ }
+}

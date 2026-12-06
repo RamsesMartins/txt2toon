@@ -1,0 +1,7 @@
+{
+  "_ajuda": "Elenco da história de exemplo 'O Cavalo de Troia'. Veja elenco/global.json para o formato.",
+  "atores": {
+    "ODISSEU": { "asset": "heroi", "descricao": "Odisseu, rei de Ítaca" },
+    "CAVALO_DE_TROIA": { "asset": "cavalo", "descricao": "O cavalo de madeira" }
+  }
+}
