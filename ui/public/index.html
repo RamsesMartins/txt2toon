@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>txt2toon</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1d1b19; --mute: #6b665f; --line: #e4e0d9;
+    --accent: #c2410c; --accent-ink: #ffffff; --ok: #15803d; --warn: #b45309; --err: #b91c1c; --code: #f0ede7;
+    --r: 12px; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151413; --card: #1f1d1b; --ink: #f1eeea; --mute: #a39d94; --line: #34312d;
+      --accent: #f97316; --accent-ink: #1a1008; --ok: #4ade80; --warn: #fbbf24; --err: #f87171; --code: #121110; --shadow: none; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 5; }
+  header a.logo { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  header a.logo span { color: var(--accent); }
+  header .sp { flex: 1; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 0 0 10px; font-weight: 600; }
+  .sub { color: var(--mute); margin: 0 0 20px; }
+  button, .btn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 7px 13px; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  button:hover, .btn:hover { border-color: var(--mute); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.small { padding: 4px 9px; font-size: 13px; }
+  input, textarea { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+  textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .hist { display: flex; gap: 14px; padding: 12px; text-decoration: none; color: inherit; }
+  .hist:hover { border-color: var(--accent); }
+  .thumb { width: 86px; aspect-ratio: 9/16; flex: none; border-radius: 8px; background: var(--code) center/cover; border: 1px solid var(--line); display: grid; place-items: center; color: var(--mute); font-size: 11px; text-align: center; padding: 4px; }
+  .hist h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.25; }
+  .meta { color: var(--mute); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--mute); }
+  .badge.ok { color: var(--ok); border-color: currentColor; } .badge.warn { color: var(--warn); border-color: currentColor; } .badge.err { color: var(--err); border-color: currentColor; }
+  .empty { text-align: center; padding: 48px 16px; color: var(--mute); }
+  .detail { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .detail { grid-template-columns: 1fr; } }
+  .side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 72px; }
+  @media (max-width: 860px) { .side { position: static; } }
+  video { width: 100%; aspect-ratio: 9/16; max-height: 70vh; background: #000; border-radius: 10px; display: block; margin: 0 auto; }
+  .noVideo { aspect-ratio: 9/16; max-height: 50vh; background: var(--code); border-radius: 10px; display: grid; place-items: center; color: var(--mute); text-align: center; padding: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cmd { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: 13px ui-monospace, Menlo, monospace; word-break: break-all; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  pre.log { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 0; max-height: 260px; overflow: auto; font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  .cena { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .cena:first-child { border-top: 0; }
+  .cena .thumb { width: 78px; cursor: zoom-in; }
+  .cena p { margin: 4px 0 0; }
+  .cena .id { font-weight: 600; font-size: 14px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: grid; place-items: center; z-index: 20; padding: 16px; }
+  .modal .box { background: var(--card); border-radius: var(--r); padding: 14px; max-width: min(1100px, 96vw); max-height: 94vh; overflow: auto; }
+  .modal img { max-width: 100%; max-height: 78vh; display: block; margin: 0 auto 10px; border-radius: 8px; }
+  .modal.form .box { width: min(560px, 96vw); display: flex; flex-direction: column; gap: 10px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 8px; z-index: 30; font-size: 14px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  a.back { color: var(--mute); text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#/">txt2<span>toon</span></a>
+  <div class="sp"></div>
+  <button class="primary" id="nova">+ Nova história</button>
+</header>
+<main id="app"></main>
+<div id="overlay"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDur = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const fmtMB = (b) => (b / 1048576).toFixed(1) + " MB";
+const fmtData = (ms) => ms ? new Date(ms).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "";
+let timer = null;
+
+async function api(url, opts) {
+  const r = await fetch(url, opts && { ...opts, headers: { "content-type": "application/json" }, body: opts.body && JSON.stringify(opts.body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erro || r.statusText);
+  return d;
+}
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2400); }
+async function copiar(texto) { try { await navigator.clipboard.writeText(texto); toast("Copiado"); } catch { toast("Não foi possível copiar"); } }
+function modal(html, cls = "") {
+  const m = document.createElement("div"); m.className = "modal " + cls; m.innerHTML = `<div class="box">${html}</div>`;
+  m.addEventListener("click", (e) => { if (e.target === m) m.remove(); });
+  $("#overlay").append(m); return m;
+}
+
+// ---------- lista ----------
+async function lista() {
+  const hs = await api("/api/historias");
+  $("#app").innerHTML = `
+    <h1>Histórias</h1><p class="sub">${hs.length} no estúdio · vídeos 9:16, 1080×1920</p>
+    ${hs.length ? `<div class="grid">${hs.map((h) => `
+      <a class="card hist" href="#/h/${h.slug}">
+        <div class="thumb" style="${h.miniatura ? `background-image:url('${h.miniatura}')` : ""}">${h.miniatura ? "" : "sem imagem"}</div>
+        <div><h3>${esc(h.titulo)}</h3>
+          <div class="meta"><span>${h.cenas} cenas</span>${h.duracao ? `<span>${fmtDur(h.duracao)}</span>` : ""}<span>${fmtData(h.atualizado)}</span></div>
+          <div class="row" style="margin-top:8px">
+            ${h.video ? `<span class="badge ok">vídeo pronto</span>` : `<span class="badge">sem vídeo</span>`}
+            ${h.temRoteiro ? "" : `<span class="badge warn">sem roteiro</span>`}
+          </div></div>
+      </a>`).join("")}</div>` : `<div class="card empty">Nenhuma história ainda. Clique em <b>Nova história</b> para começar.</div>`}`;
+}
+
+// ---------- detalhe ----------
+async function detalhe(slug, jobId) {
+  const d = await api(`/api/historias/${slug}`);
+  const cmd = `/animar ${d.txtPath ?? `historias/${slug}.txt`}`;
+  const v = d.videos[0];
+  $("#app").innerHTML = `
+    <a class="back" href="#/">← Histórias</a>
+    <h1>${esc(d.titulo)}</h1>
+    <p class="sub">${d.cenas.length} cenas${d.duracao ? ` · ${fmtDur(d.duracao)}` : ""} · <code>${esc(d.txtPath ?? "sem .txt")}</code>
+      ${d.desatualizado ? ` <span class="badge warn">roteiro desatualizado em relação ao .txt</span>` : ""}</p>
+    <div class="detail">
+      <div class="side">
+        <div class="card">
+          ${v ? `<video controls preload="metadata" src="${v.url}?v=${Math.round(v.data)}" poster="${d.miniatura ?? ""}"></video>
+                 <div class="meta" style="margin-top:8px;justify-content:space-between"><span>${esc(v.nome)}</span><span>${fmtMB(v.bytes)} · ${fmtData(v.data)}</span></div>
+                 ${d.videos.length > 1 ? `<div class="meta" style="margin-top:4px">Outras versões: ${d.videos.slice(1).map((o) => `<a href="${o.url}" target="_blank">${esc(o.nome)}</a>`).join(", ")}</div>` : ""}`
+               : `<div class="noVideo">Ainda não há vídeo.<br>Gere pelas etapas abaixo.</div>`}
+        </div>
+        <div class="card stack" style="gap:10px">
+          <div><h2>Direção (Claude Code)</h2>
+            <div class="cmd"><span>${esc(cmd)}</span><button class="small" id="cpCmd">Copiar</button></div>
+            <p class="meta" style="margin:8px 0 0">${d.temRoteiro ? "Cole no Claude Code, na pasta do projeto, para refazer ou ajustar o roteiro de cenas." : "Esta história ainda não tem roteiro de cenas. Cole o comando no Claude Code, na pasta do projeto."}</p></div>
+          <div><h2>Pipeline</h2>
+            <div class="row">
+              <button class="primary" data-etapa="tudo" ${d.temRoteiro ? "" : "disabled"}>Gerar vídeo</button>
+              <button class="small" data-etapa="validar" ${d.temRoteiro ? "" : "disabled"}>Validar</button>
+              <button class="small" data-etapa="stills" ${d.temRoteiro ? "" : "disabled"}>Stills</button>
+              <button class="small" data-etapa="quadros" ${d.temRoteiro ? "" : "disabled"}>Quadros</button>
+              <button class="small" data-etapa="voz" ${d.temRoteiro ? "" : "disabled"}>Voz</button>
+              <button class="small" data-etapa="sync" ${d.temRoteiro ? "" : "disabled"}>Sincronia</button>
+              <button class="small" data-etapa="render" ${d.temRoteiro ? "" : "disabled"}>Render</button>
+            </div></div>
+          <pre class="log" id="log" hidden></pre>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card"><h2>Texto da história (.txt)</h2>
+          ${d.txtPath ? `<textarea id="txt" rows="10" spellcheck="false">${esc(d.txt)}</textarea>
+            <div class="row" style="margin-top:8px"><button id="salvaTxt">Salvar texto</button><span class="meta">A 1ª linha é o título; cada parágrafo é uma cena; <code>|</code> troca de imagem sem cortar a fala.</span></div>`
+            : `<p class="meta">Esta história só tem o roteiro de cenas (sem .txt).</p>`}</div>
+        <div class="card"><h2>Cenas</h2>
+          ${d.cenas.length ? d.cenas.map((c, i) => `
+            <div class="cena">
+              <div class="thumb" data-cena="${i}" style="${c.still ? `background-image:url('${c.still}')` : ""}">${c.still ? "" : "sem still"}</div>
+              <div style="min-width:0;flex:1"><div class="row"><span class="id">${esc(c.id)}</span>${c.personagem ? `<span class="badge">${esc(c.personagem)}</span>` : ""}${c.voz && c.voz !== c.id ? `<span class="badge">voz ${esc(c.voz)}</span>` : ""}<span class="meta">${c.duracao.toFixed(1)} s</span></div>
+                <p>${esc(c.narracao)}</p>${c.mood ? `<p class="meta">${esc(c.mood)}</p>` : ""}
+                <div class="row" style="margin-top:6px"><button class="small" data-still="${esc(c.id)}">Refazer still</button></div></div>
+            </div>`).join("") : `<p class="meta">Sem roteiro de cenas ainda.</p>`}</div>
+      </div>
+    </div>`;
+
+  $("#cpCmd").onclick = () => copiar(cmd);
+  document.querySelectorAll("[data-etapa]").forEach((b) => b.onclick = () => iniciar(slug, b.dataset.etapa));
+  document.querySelectorAll("[data-still]").forEach((b) => b.onclick = () => iniciar(slug, "stills", b.dataset.still));
+  document.querySelectorAll(".cena .thumb[data-cena]").forEach((t) => t.onclick = () => {
+    const c = d.cenas[t.dataset.cena]; if (!c.still) return;
+    modal(`<img src="${c.still}"><b>${esc(c.id)}</b>${c.quadros ? `<div style="margin-top:10px"><h2>Início · meio · fim</h2><img src="${c.quadros}"></div>` : ""}`);
+  });
+  const sv = $("#salvaTxt"); if (sv) sv.onclick = async () => { try { await api(`/api/historias/${slug}/txt`, { method: "PUT", body: { texto: $("#txt").value } }); toast("Texto salvo"); detalhe(slug); } catch (e) { toast(e.message); } };
+  if (d.jobAtivo) acompanhar(slug, d.jobAtivo); else if (jobId) acompanhar(slug, jobId);
+}
+
+async function iniciar(slug, etapa, cena) {
+  try { const { id } = await api(`/api/historias/${slug}/etapa`, { method: "POST", body: { etapa, cena } }); acompanhar(slug, id); }
+  catch (e) { toast(e.message); }
+}
+function acompanhar(slug, id) {
+  clearInterval(timer);
+  const log = $("#log"); if (!log) return; log.hidden = false;
+  document.querySelectorAll("button[data-etapa],button[data-still]").forEach((b) => b.disabled = true);
+  const tick = async () => {
+    const j = await api(`/api/jobs/${id}`).catch(() => null);
+    if (!j || !$("#log")) return clearInterval(timer);
+    const l = $("#log"), fim = l.scrollTop + l.clientHeight >= l.scrollHeight - 8;
+    l.textContent = j.log + (j.status === "rodando" ? "…" : j.status === "ok" ? "\n✔ concluído" : `\n✖ terminou com erro (código ${j.code})`);
+    if (fim) l.scrollTop = l.scrollHeight;
+    if (j.status !== "rodando") { clearInterval(timer); toast(j.status === "ok" ? "Etapa concluída" : "Etapa falhou"); setTimeout(() => { if (location.hash === `#/h/${slug}`) { const t = l.textContent; detalhe(slug).then(() => { const n = $("#log"); n.hidden = false; n.textContent = t; }); } }, 600); }
+  };
+  timer = setInterval(tick, 1000); tick();
+}
+
+// ---------- nova história ----------
+$("#nova").onclick = () => {
+  const m = modal(`<h1 style="font-size:18px">Nova história</h1>
+    <input id="nTitulo" placeholder="Título (ex.: O Cavalo de Troia)">
+    <textarea id="nTexto" rows="9" placeholder="Um parágrafo por cena. Use | para trocar de imagem sem cortar a fala e NOME: para dar voz a um personagem."></textarea>
+    <div class="row" style="justify-content:flex-end"><button id="nCancela">Cancelar</button><button class="primary" id="nCria">Criar</button></div>`, "form");
+  $("#nCancela", m).onclick = () => m.remove();
+  $("#nCria", m).onclick = async () => {
+    try { const { slug } = await api("/api/historias", { method: "POST", body: { titulo: $("#nTitulo", m).value, texto: $("#nTexto", m).value } }); m.remove(); location.hash = `#/h/${slug}`; toast("História criada. Agora peça o roteiro ao Claude Code."); }
+    catch (e) { toast(e.message); }
+  };
+  $("#nTitulo", m).focus();
+};
+
+// ---------- rotas ----------
+async function rota() {
+  clearInterval(timer);
+  const m = location.hash.match(/^#\/h\/([a-z0-9-]+)$/);
+  try { m ? await detalhe(m[1]) : await lista(); } catch (e) { $("#app").innerHTML = `<div class="card empty">${esc(e.message)}</div>`; }
+}
+addEventListener("hashchange", rota); rota();
+</script>
+</body>
+</html>

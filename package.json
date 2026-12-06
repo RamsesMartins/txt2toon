@@ -8,6 +8,7 @@
     "animar": "tsx pipeline/cli.ts",
     "etapa": "tsx pipeline/cli.ts",
     "studio": "tsx pipeline/cli.ts studio",
+    "ui": "tsx ui/server.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

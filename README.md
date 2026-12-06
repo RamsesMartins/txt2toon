@@ -19,6 +19,7 @@ O txt2toon é um estúdio de animação orientado por texto. Você escreve uma h
 - [Instalação](#instalação)
 - [Início rápido](#início-rápido)
 - [Escrevendo uma história](#escrevendo-uma-história)
+- [Interface web (local)](#interface-web-local)
 - [Comandos](#comandos)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Personagens recorrentes (elenco)](#personagens-recorrentes-elenco)
@@ -104,6 +105,25 @@ Então Odisseu teve uma ideia: construir um cavalo gigante de madeira. | Seria u
 
 Veja [`historias/cavalo-de-troia.txt`](historias/cavalo-de-troia.txt) e o roteiro correspondente em [`src/data/cavalo-de-troia.json`](src/data/cavalo-de-troia.json).
 
+## Interface web (local)
+
+Uma interface para gerenciar o estúdio sem sair do navegador:
+
+```bash
+npm run ui        # http://localhost:4321  (PORT=5000 npm run ui para trocar a porta)
+```
+
+| Recurso | Descrição |
+|---|---|
+| **Biblioteca** | Todas as histórias com miniatura, número de cenas, duração e status do vídeo |
+| **Player** | Assiste ao MP4 (com avanço e retorno) e lista as versões `-v2`, `-v3`… |
+| **Texto** | Edita o `.txt` e avisa quando o roteiro de cenas ficou desatualizado em relação a ele |
+| **Cenas** | Narração, personagem, voz e duração de cada cena; clique na miniatura para ver o still e os 3 quadros |
+| **Pipeline** | Botões para gerar o vídeo, validar, stills, quadros, voz, sincronia e render, com o log ao vivo |
+| **Nova história** | Cria o `.txt` e mostra o comando `/animar` para copiar |
+
+A **direção** continua com o Claude Code: a interface não chama nenhuma IA, ela mostra o comando `/animar historias/<nome>.txt` para você colar no Claude Code. O servidor escuta só em `127.0.0.1`, recusa outros hosts e só aceita escrita vinda da própria página.
+
 ## Comandos
 
 | Comando | O que faz |
@@ -117,6 +137,7 @@ Veja [`historias/cavalo-de-troia.txt`](historias/cavalo-de-troia.txt) e o roteir
 | `npm run etapa -- render <txt>` | Renderiza só o MP4 |
 | `npm run etapa -- studio <txt>` | Abre o Remotion Studio com a história |
 | `npm run etapa -- vozes` | Lista as vozes pt-BR do Edge TTS e o elenco de vozes |
+| `npm run ui` | Abre a interface web local em http://localhost:4321 |
 | `npm run typecheck` | Checagem de tipos (TypeScript) |
 
 ## Estrutura do projeto
@@ -133,6 +154,7 @@ txt2toon/
 │   ├── SceneView.tsx   # composição de uma cena (camadas, câmera, estilos)
 │   └── formato.ts      # formato fixo 9:16 / 30 fps / velocidade da voz
 ├── pipeline/           # CLI, validação, voz, sincronia, render
+├── ui/                 # interface web local (server.ts + public/index.html)
 ├── elenco/             # personagens recorrentes (aparência e voz)
 ├── vozes.json          # vozes por personagem
 ├── public/audio/       # narrações geradas

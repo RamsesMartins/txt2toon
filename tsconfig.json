@@ -5,5 +5,5 @@
     "resolveJsonModule": true, "esModuleInterop": true, "noEmit": true,
     "lib": ["ES2022", "DOM"]
   },
-  "include": ["src", "pipeline", "remotion.config.ts"]
+  "include": ["src", "pipeline", "ui", "remotion.config.ts"]
 }
