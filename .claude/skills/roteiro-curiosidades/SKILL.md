@@ -1,6 +1,6 @@
 ---
 name: roteiro-curiosidades
-description: Cria roteiros de vídeos curtos (Reels/TikTok/Shorts, ~45-60 s) sobre fatos curiosos da história. Pesquisa e confere o fato, escreve a narração em pt-BR com gancho forte e salva em historias/<slug>.txt pronto para o /animar. Use quando o usuário pedir roteiro, ideia ou texto de vídeo curto de curiosidade histórica, ou "/roteiro-curiosidades <tema>".
+description: Cria roteiros de vídeos curtos (Reels/TikTok/Shorts, ~45-60 s) sobre fatos curiosos da história. Pesquisa e confere o fato, escreve a narração em pt-BR com um gancho que prende nos 3–5 primeiros segundos e salva em historias/<slug>.txt pronto para o /animar. Use quando o usuário pedir roteiro, ideia ou texto de vídeo curto de curiosidade histórica, ou "/roteiro-curiosidades <tema>".
 argument-hint: "<tema>" | "ideias" [duração em segundos]
 ---
 
@@ -18,14 +18,15 @@ Você escreve **narração falada** para vídeos verticais de ~45–60 s sobre c
    - Lenda popular pode ser ótimo vídeo, desde que enquadrada como **mito vs. verdade**: "Dizem que… Mas os historiadores mostram que…".
    - Fato Debatido: use "segundo", "a maioria dos historiadores", "ao que tudo indica". Datas antigas: "cerca de", "há mais de".
 2. **Escolher o ângulo**: o detalhe mais surpreendente vira o gancho; o resto serve para sustentar e dar o "porquê".
-3. **Escrever** com a estrutura abaixo.
-4. **Salvar** em `historias/<slug>.txt` com Write (slug = título sem acento, minúsculo, hífens). Não rode a animação sozinho.
-5. **Responder** com o "kit de publicação" (abaixo) e sugerir: `/animar historias/<slug>.txt`.
+3. **Escrever o gancho primeiro** (seção "Os primeiros 3–5 segundos"): redija 3 candidatos, escolha o mais forte e guarde os outros 2 para o A/B do kit. Só depois escreva o resto, já sabendo qual promessa o gancho abriu.
+4. **Escrever** com a estrutura abaixo.
+5. **Salvar** em `historias/<slug>.txt` com Write (slug = título sem acento, minúsculo, hífens). Não rode a animação sozinho.
+6. **Responder** com o "kit de publicação" (abaixo) e sugerir: `/animar historias/<slug>.txt`.
 
 ## Estrutura (7 cenas, cada uma = 1 parágrafo do .txt)
 | # | Função | ~Palavras | Regra |
 |---|---|---|---|
-| 1 | **Gancho** (0–4 s) | 12–18 | Afirmação chocante, pergunta ou contraste. Sem saudação, sem "neste vídeo", sem "você sabia que" repetido. A 1ª frase tem ≤ 12 palavras. |
+| 1 | **Gancho** (0–5 s) | 12–16 | Afirmação chocante, pergunta ou contraste que abre uma dúvida. Sem saudação, sem "neste vídeo", sem "você sabia que". **A 1ª frase tem ≤ 10 palavras** (≈ 3 s). Regras completas na próxima seção. |
 | 2 | Contexto | 14–20 | Quem, onde, quando, em uma imagem concreta. |
 | 3 | Escalada 1 | 14–20 | O primeiro detalhe que sustenta o gancho. |
 | 4 | Escalada 2 / virada | 14–20 | O dado mais forte ou a reviravolta. Crie curiosidade ("e o pior vem agora"). |
@@ -39,6 +40,36 @@ Você escreve **narração falada** para vídeos verticais de ~45–60 s sobre c
 - Padrões: "Qual outra curiosidade da história parece mentira, mas é verdade?" · "Se você estivesse no lugar dele, o que teria feito?" · "Qual personagem histórico você acha que merece mais reconhecimento?" · "O que você acha que as pessoas dessa época pensariam do nosso mundo?" · "Qual mito da história você acreditou por mais tempo?"
 - Evite perguntas retóricas sem resposta possível, perguntas de sim/não ("Você acredita?") e polêmicas que degenerem em briga (política atual, religião).
 - A mesma pergunta vai também na legenda de postagem (kit), para puxar comentário duplo.
+
+## Os primeiros 3–5 segundos (o gancho decide tudo)
+Em média, quem rola o feed decide em **3 a 5 segundos** se fica ou pula. Como a voz sai a 1,5× (≈ 3,3 palavras/s) e o estúdio começa a fala ~0,1 s depois do primeiro quadro, esse tempo é muito curto:
+
+| Tempo | Palavras | O que precisa acontecer |
+|---|---|---|
+| 0–3 s | ≈ 10 | A **1ª frase** inteira: o fato mais surpreendente, sem rodeio. É o que a pessoa lê na legenda e ouve antes de decidir. |
+| 3–5 s | ≈ 16 | A dúvida está aberta: a pessoa **quer saber o que vem a seguir** (loop aberto). |
+
+**Regras da 1ª frase**
+1. **Comece pelo choque, não pelo contexto.** Nada de "Em 1492…", "Há muito tempo…", "Era uma vez", "Hoje vamos falar de…", saudação ou apresentação. O contexto (quando, onde, quem) vai na cena 2.
+2. **A 1ª palavra já é forte**: o sujeito surpreendente, um número ou um verbo de impacto. Evite abrir com artigo + adjetivo, "Isso", "Então", "Bem".
+3. **≤ 10 palavras e uma só ideia.** Corte adjetivos, advérbios e orações subordinadas até sobrar o fato.
+4. **Abra um loop, não entregue a resposta.** A 1ª frase planta a pergunta ("como?", "por quê?", "o que aconteceu depois?"); a resposta só chega perto do fim (cena 5).
+5. **Tem que ser desenhável.** A 1ª frase precisa de uma imagem forte e imediata, porque o `/animar` vai transformá-la no primeiro quadro. Se for abstrata ("O tempo engana"), reescreva com algo concreto.
+6. **Funciona lida em silêncio.** Muita gente assiste sem som, só pela legenda: a promessa deve ficar clara só pelo texto.
+7. **Específico vence vago**: um número, um nome ou uma comparação ("quatro mil anos", "mais perto de nós") prende mais do que "muito antigo".
+
+**Padrões de gancho que funcionam**
+- **Contradição**: "Cleópatra viveu mais perto de nós do que das pirâmides."
+- **Número chocante**: "Três mil toneladas de pedra sumiram numa noite."
+- **Consequência absurda**: "Um imperador romano nomeou o cavalo cônsul."
+- **Pergunta com resposta contraintuitiva**: "Por que Napoleão tinha medo de gatos?" (só se a resposta for realmente surpreendente).
+- **Direto na ação (in medias res)**: "O faraó acordou e o trono tinha sumido."
+
+**Evite no gancho**: saudações; "você sabia que…"; "neste vídeo…"; pergunta de sim/não; spoiler da resposta; data ou nome longo antes do choque; frase que só faz sentido depois de ouvir a próxima.
+
+**Teste dos 3 segundos** (faça antes de salvar): leia só a 1ª frase em voz alta; se passar de ~3 s, corte. Depois pergunte: *alguém rolando o feed entenderia a promessa e sentiria curiosidade só com isso?* Se a resposta for "não", troque pelo próximo candidato.
+
+A cena 1 inteira (12–16 palavras, até 5 s) deve ter: choque (1ª frase) + a dúvida que prende (2ª frase curta). Exemplo: "Cleópatra viveu mais perto de nós do que das pirâmides. Parece mentira, mas é matemática."
 
 **Orçamento de tempo:** a narração é sempre gerada a **1,5× de velocidade**, o que rende ≈ **3,3 palavras/s**. Cortes são secos (sem fade) e o estúdio soma só ~0,35 s por cena. O estúdio não usa mais cartões de abertura/encerramento: o vídeo começa direto no gancho e termina no CTA. Padrão: 7 cenas e **110–150 palavras (≈ 35–47 s)** — a cena 7 já conta. Para ~60 s: até ~195 palavras (parágrafos de até ~28 palavras, 8–9 cenas). Para ~30 s: ~95 palavras e 6 cenas (ainda com pergunta + CTA). Referência medida: 113 palavras ≈ 34 s. Informe a estimativa (`palavras ÷ 3,3 + 0,35 × cenas`).
 
@@ -74,8 +105,8 @@ Primeira linha = título (até 28 caracteres); depois uma linha em branco e **um
 0. **A pergunta de comentário** usada na cena 7 (repetida na legenda de postagem).
 1. **Classificação do fato** (Confirmado / Debatido / Lenda) e **fontes** a consultar (obras, instituições, verbetes), sem inventar links.
 2. **Estimativa de duração.**
-3. **Imagem por cena** em uma linha cada (ajuda o `/animar`; avise quando exigir asset novo fora do catálogo atual, que é de mitologia grega: navio, herói, palácio, muralha, mar, etc.).
-4. **2 ganchos alternativos** para teste A/B.
+3. **Imagem por cena** em uma linha cada (ajuda o `/animar`; **na cena 1, descreva o primeiro quadro (o que aparece em 0 s) e o que se move até os 3 s**: é o gancho visual; avise quando exigir asset novo fora do catálogo atual, que é de mitologia grega: navio, herói, palácio, muralha, mar, etc.).
+4. **2 ganchos alternativos** para teste A/B (os candidatos que sobraram do passo 3; cada um com ≤ 10 palavras na 1ª frase).
 5. **Legenda de postagem** (1–2 linhas + pergunta que gere comentário) e **5–8 hashtags** relevantes.
 6. **Ressalvas**: o que está simplificado, datas aproximadas, pontos debatidos.
 
@@ -85,14 +116,14 @@ Primeira linha = título (até 28 caracteres); depois uma linha em branco e **um
 - Não afirme como fato o que é lenda; não use imagens/frases "atribuídas" sem avisar.
 
 ## Checklist antes de salvar
-Gancho forte nos primeiros 12 palavras · fato conferido e classificado · número/data confiável ou com "cerca de" · cada cena com imagem desenhável · sem símbolos ilegíveis para TTS · 110–150 palavras (≈ 35–47 s) · cena 6 fecha o loop do gancho · **cena 7 = pergunta aberta (não sim/não) + "Comente e siga o nosso perfil para saber mais." como última frase** · título ≤ 28 caracteres.
+**1ª frase com ≤ 10 palavras, começando pelo choque e abrindo um loop (teste dos 3 segundos feito)** · cena 1 com 12–16 palavras e imagem forte desenhável · fato conferido e classificado · número/data confiável ou com "cerca de" · cada cena com imagem desenhável · sem símbolos ilegíveis para TTS · 110–150 palavras (≈ 35–47 s) · cena 6 fecha o loop do gancho · **cena 7 = pergunta aberta (não sim/não) + "Comente e siga o nosso perfil para saber mais." como última frase** · título ≤ 28 caracteres.
 
-## Exemplo (≈ 115 palavras ≈ 36 s; Confirmado, datas aproximadas)
+## Exemplo (≈ 118 palavras ≈ 37 s; Confirmado, datas aproximadas)
 `historias/cleopatra-e-a-piramide.txt`
 ```
 CLEÓPATRA E A PIRÂMIDE
 
-Cleópatra viveu mais perto do pouso na Lua do que da construção da Grande Pirâmide.
+Cleópatra viveu mais perto de nós do que das pirâmides. Parece mentira, mas é matemática.
 
 A Grande Pirâmide de Gizé foi erguida há mais de quatro mil e quinhentos anos, no Egito dos faraós.
 
