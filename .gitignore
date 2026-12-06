@@ -1,0 +1,14 @@
+node_modules
+.env
+.DS_Store
+
+# Conteúdo criado com o estúdio (não faz parte do código)
+out/
+historias/*
+src/data/*
+public/*
+elenco/*
+!historias/.gitkeep
+!src/data/.gitkeep
+!public/.gitkeep
+!elenco/global.json

@@ -1,0 +1,41 @@
+{
+  "_ajuda": "Elenco de vozes do estúdio (Edge TTS, gratuito). `voz`: nome da voz (npm run etapa -- vozes). `tom`: altura da voz, ex. \"-4st\" (mais grave), \"+4st\" (mais aguda), \"+20Hz\" ou \"-10%\". `velocidade`: multiplicador sobre a velocidade padrão do estúdio (1 = igual, 0.9 = mais lento). No .txt, comece o parágrafo com `NOME:` para o personagem falar; sem prefixo = NARRADOR.",
+  "padrao": "NARRADOR",
+  "personagens": {
+    "NARRADOR": {
+      "voz": "pt-BR-AntonioNeural"
+    },
+    "NARRADORA": {
+      "voz": "pt-BR-FranciscaNeural"
+    },
+    "MENINO": {
+      "voz": "pt-BR-ThalitaMultilingualNeural",
+      "tom": "+6st",
+      "velocidade": 1.05
+    },
+    "SOLDADO": {
+      "voz": "pt-BR-AntonioNeural",
+      "tom": "-1st",
+      "velocidade": 0.92
+    },
+    "MULHER": {
+      "voz": "pt-BR-FranciscaNeural",
+      "tom": "-1st"
+    },
+    "VELHO": {
+      "voz": "pt-BR-AntonioNeural",
+      "tom": "-7st",
+      "velocidade": 0.85
+    },
+    "GABRIEL": {
+      "voz": "pt-BR-AntonioNeural",
+      "tom": "+3st",
+      "velocidade": 0.98
+    },
+    "HELENA": {
+      "voz": "pt-BR-FranciscaNeural",
+      "tom": "+1st",
+      "velocidade": 1.05
+    }
+  }
+}

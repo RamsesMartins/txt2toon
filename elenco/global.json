@@ -1,0 +1,4 @@
+{
+  "_ajuda": "Elenco VISUAL do estúdio. Escopos (o que vem depois sobrescreve): global.json (sempre) → série/tema (elenco/<nome>.json, listado em `elencos` do roteiro de cenas ou em `@elenco: nome` no topo do .txt) → história (elenco/<slug-da-história>.json, automático). Cada ator: `asset` (catálogo), `props` (aparência FIXA: cenas não podem contradizer), `variantes` (fases/figurinos, escolhidas por `variante` na cena), `escala`, `voz` (personagem de vozes.json), `descricao`. Na cena: { \"ator\": \"NOME\", \"variante\": \"…\", \"x\": …, \"props\": { \"pose\": \"…\" } } — props da cena = só estado (pose, lata…).",
+  "atores": {}
+}
