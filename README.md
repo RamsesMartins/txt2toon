@@ -25,6 +25,7 @@ O txt2toon é um estúdio de animação orientado por texto. Você escreve uma h
 - [Criando novos assets](#criando-novos-assets)
 - [Stack](#stack)
 - [O que fica fora do git](#o-que-fica-fora-do-git)
+- [Licença](#licença)
 
 ## Como funciona
 
@@ -178,3 +179,7 @@ Detalhes em [`ESTUDIO.md`](ESTUDIO.md) e no `SKILL.md` do `/animar`.
 ## O que fica fora do git
 
 O que **você cria** com o estúdio não é versionado (`.gitignore`): histórias (`historias/`), roteiros (`src/data/`), áudios (`public/`), vídeos (`out/`) e elencos próprios (`elenco/`). Ficam versionados o código, a skill do diretor, o `elenco/global.json` e a história de exemplo.
+
+## Licença
+
+[MIT](LICENSE) © 2026 RamsesMartins

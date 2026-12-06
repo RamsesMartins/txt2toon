@@ -2,6 +2,7 @@
   "name": "txt2toon",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "animar": "tsx pipeline/cli.ts",
