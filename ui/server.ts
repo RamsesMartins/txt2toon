@@ -13,7 +13,7 @@ const RAIZ = process.cwd();
 const PORTA = Number(process.env.PORT ?? 4321);
 const HOST = "127.0.0.1";
 const MIME: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".mp4": "video/mp4", ".json": "application/json" };
-const ETAPAS = ["validar", "stills", "quadros", "voz", "sync", "render", "tudo"] as const;
+const ETAPAS = ["validar", "stills", "quadros", "voz", "sync", "audio", "render", "tudo"] as const;
 type Etapa = (typeof ETAPAS)[number];
 
 const lerJson = <T,>(f: string): T | null => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } };
@@ -60,8 +60,20 @@ function detalhe(h: { slug: string; txt: string | null }) {
     desatualizado = t.length > 1 && !(t.length === r.cenas.length && t.every((x, i) => norm(r.cenas[i].narracao) === x.texto && (r.cenas[i].personagem ?? "") === (x.personagem ?? "")));
   }
   const job = [...jobs.values()].find((j) => j.slug === h.slug && j.status === "rodando");
+  const ultimo = [...jobs.values()].filter((j) => j.slug === h.slug).pop();
+  const cenas = r?.cenas ?? [];
+  const mp3 = existsSync(`public/audio/${h.slug}`) ? readdirSync(`public/audio/${h.slug}`).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4)) : [];
+  const vozes = [...new Set(cenas.map((c) => c.voz ?? c.id))];
+  const v0 = videos(h.slug)[0];
+  const fonte = Math.max(h.txt ? mtime(h.txt) : 0, r ? mtime(json) : 0);
+  const etapas = {
+    roteiro: !!r,
+    stills: cenas.length > 0 && cenas.every((c) => imagem(`${h.slug}/stills`, c.id)),
+    voz: vozes.length > 0 && vozes.every((v) => mp3.includes(v)),
+    video: !v0 ? "nao" : v0.data < fonte ? "desatualizado" : "ok",
+  };
   return {
-    ...resumo(h), txtPath: h.txt, txt: h.txt ? readFileSync(h.txt, "utf8") : "", desatualizado, videos: videos(h.slug), jobAtivo: job?.id ?? null,
+    ...resumo(h), etapas, ultimoJob: ultimo?.id ?? null, txtPath: h.txt, txt: h.txt ? readFileSync(h.txt, "utf8") : "", desatualizado, videos: videos(h.slug), jobAtivo: job?.id ?? null,
     cenas: (r?.cenas ?? []).map((c) => ({ id: c.id, titulo: c.titulo, narracao: c.narracao, personagem: c.personagem ?? null, voz: c.voz ?? null, duracao: c.duracao, mood: c.mood ?? null,
       still: imagem(`${h.slug}/stills`, c.id), quadros: imagem(`${h.slug}/quadros`, c.id) })),
   };
@@ -74,17 +86,24 @@ let seq = 0;
 const SEM_ANSI = /\x1b\[[0-9;]*[A-Za-z]/g;
 
 function rodar(slug: string, txt: string, etapa: Etapa, opc: { cena?: string; force?: boolean }) {
-  const args = ["pipeline/cli.ts"];
-  if (etapa === "tudo") args.push(txt); else args.push(etapa, txt);
-  if (opc.cena && (etapa === "stills" || etapa === "quadros")) args.push(opc.cena);
-  if (opc.force && etapa === "voz") args.push("--force");
+  const passos: string[][] = (etapa === "audio" ? ["voz", "sync"] : [etapa]).map((e) => {
+    const args = ["pipeline/cli.ts"];
+    if (e === "tudo") args.push(txt); else args.push(e, txt);
+    if (opc.cena && (e === "stills" || e === "quadros")) args.push(opc.cena);
+    if (opc.force && e === "voz") args.push("--force");
+    return args;
+  });
   const job: Job = { id: String(++seq), slug, etapa, status: "rodando", log: `$ ${etapa} ${txt}\n`, code: null };
   jobs.set(job.id, job);
-  const p = spawn(path.join(RAIZ, "node_modules/.bin/tsx"), args, { cwd: RAIZ, env: { ...process.env, FORCE_COLOR: "0" } });
   const add = (b: Buffer) => { job.log = (job.log + b.toString().replace(SEM_ANSI, "")).slice(-60000); };
-  p.stdout.on("data", add); p.stderr.on("data", add);
-  p.on("close", (code) => { job.code = code; job.status = code === 0 ? "ok" : "erro"; });
-  p.on("error", (e) => { job.log += String(e); job.status = "erro"; });
+  const proximo = (i: number) => {
+    if (i >= passos.length) { job.code = 0; job.status = "ok"; return; }
+    const p = spawn(path.join(RAIZ, "node_modules/.bin/tsx"), passos[i], { cwd: RAIZ, env: { ...process.env, FORCE_COLOR: "0" } });
+    p.stdout.on("data", add); p.stderr.on("data", add);
+    p.on("close", (code) => { if (code === 0) proximo(i + 1); else { job.code = code; job.status = "erro"; } });
+    p.on("error", (e) => { job.log += String(e); job.status = "erro"; });
+  };
+  proximo(0);
   return job;
 }
 

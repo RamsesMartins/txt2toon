@@ -115,11 +115,12 @@ npm run ui        # http://localhost:4321  (PORT=5000 npm run ui para trocar a p
 
 | Recurso | Descrição |
 |---|---|
-| **Biblioteca** | Todas as histórias com miniatura, número de cenas, duração e status do vídeo |
-| **Player** | Assiste ao MP4 (com avanço e retorno) e lista as versões `-v2`, `-v3`… |
-| **Texto** | Edita o `.txt` e avisa quando o roteiro de cenas ficou desatualizado em relação a ele |
-| **Cenas** | Narração, personagem, voz e duração de cada cena; clique na miniatura para ver o still e os 3 quadros |
-| **Pipeline** | Botões para gerar o vídeo, validar, stills, quadros, voz, sincronia e render, com o log ao vivo |
+| **Biblioteca** | Galeria de pôsteres 9:16 com busca, filtros (com vídeo, sem vídeo, sem roteiro) e ordenação; seus filtros ficam salvos |
+| **Etapas** | Painel com o status de cada etapa (roteiro, stills, voz e sincronia, vídeo) e um botão para cada uma, mais o **Gerar vídeo** que roda tudo |
+| **Log ao vivo** | Acompanha a execução do pipeline e mantém o log depois que a etapa termina |
+| **Player** | Assiste ao MP4 (com avanço e retorno), baixa o arquivo e lista as versões `-v2`, `-v3`… |
+| **Storyboard** | Grade com as cenas; clique para ver o still, os 3 quadros, a narração e navegar com as setas ← → (Esc fecha). Dá para refazer o still de uma cena |
+| **Texto** | Edita o `.txt` com contador de palavras, salva com ⌘/Ctrl+S, avisa sobre alterações não salvas e indica quando o roteiro de cenas ficou desatualizado |
 | **Nova história** | Cria o `.txt` e mostra o comando `/animar` para copiar |
 
 A **direção** continua com o Claude Code: a interface não chama nenhuma IA, ela mostra o comando `/animar historias/<nome>.txt` para você colar no Claude Code. O servidor escuta só em `127.0.0.1`, recusa outros hosts e só aceita escrita vinda da própria página.
