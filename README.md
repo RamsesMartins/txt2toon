@@ -121,6 +121,7 @@ npm run ui        # http://localhost:4321  (PORT=5000 npm run ui para trocar a p
 | **Player** | Assiste ao MP4 (com avanço e retorno), baixa o arquivo e lista as versões `-v2`, `-v3`… |
 | **Storyboard** | Grade com as cenas; clique para ver o still, os 3 quadros, a narração e navegar com as setas ← → (Esc fecha). Dá para refazer o still de uma cena |
 | **Texto** | Edita o `.txt` com contador de palavras, salva com ⌘/Ctrl+S, avisa sobre alterações não salvas e indica quando o roteiro de cenas ficou desatualizado |
+| **Apagar gerados** | Remove o(s) vídeo(s) e/ou as cenas geradas (stills, quadros e áudio), mostrando antes quantos arquivos e MB serão liberados. O roteiro (`.txt` e `.json`) é sempre mantido |
 | **Nova história** | Cria o `.txt` e mostra o comando `/animar` para copiar |
 
 A **direção** continua com o Claude Code: a interface não chama nenhuma IA, ela mostra o comando `/animar historias/<nome>.txt` para você colar no Claude Code. O servidor escuta só em `127.0.0.1`, recusa outros hosts e só aceita escrita vinda da própria página.

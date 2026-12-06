@@ -5,7 +5,7 @@
  */
 import http from "node:http";
 import { spawn } from "node:child_process";
-import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { lerTxt, slugify } from "../pipeline/lib";
 
@@ -73,10 +73,39 @@ function detalhe(h: { slug: string; txt: string | null }) {
     video: !v0 ? "nao" : v0.data < fonte ? "desatualizado" : "ok",
   };
   return {
-    ...resumo(h), etapas, ultimoJob: ultimo?.id ?? null, txtPath: h.txt, txt: h.txt ? readFileSync(h.txt, "utf8") : "", desatualizado, videos: videos(h.slug), jobAtivo: job?.id ?? null,
+    ...resumo(h), etapas, gerados: gerados(h.slug), ultimoJob: ultimo?.id ?? null, txtPath: h.txt, txt: h.txt ? readFileSync(h.txt, "utf8") : "", desatualizado, videos: videos(h.slug), jobAtivo: job?.id ?? null,
     cenas: (r?.cenas ?? []).map((c) => ({ id: c.id, titulo: c.titulo, narracao: c.narracao, personagem: c.personagem ?? null, voz: c.voz ?? null, duracao: c.duracao, mood: c.mood ?? null,
       still: imagem(`${h.slug}/stills`, c.id), quadros: imagem(`${h.slug}/quadros`, c.id) })),
   };
+}
+
+// ---------- arquivos gerados (apagáveis) ----------
+// "video" = MP4 e versões; "cenas" = stills, quadros e áudio das cenas. O roteiro (.txt e .json) nunca é apagado.
+const pastasCenas = (slug: string) => [`out/${slug}/stills`, `out/${slug}/quadros`, `public/audio/${slug}`];
+function medir(p: string): { arquivos: number; bytes: number } {
+  if (!existsSync(p)) return { arquivos: 0, bytes: 0 };
+  const st = statSync(p);
+  if (!st.isDirectory()) return { arquivos: 1, bytes: st.size };
+  return readdirSync(p).reduce((a, f) => { const m = medir(path.join(p, f)); return { arquivos: a.arquivos + m.arquivos, bytes: a.bytes + m.bytes }; }, { arquivos: 0, bytes: 0 });
+}
+const somar = (xs: { arquivos: number; bytes: number }[]) => xs.reduce((a, x) => ({ arquivos: a.arquivos + x.arquivos, bytes: a.bytes + x.bytes }), { arquivos: 0, bytes: 0 });
+const gerados = (slug: string) => ({ video: somar(videos(slug).map((v) => medir(`out/${v.nome}`))), cenas: somar(pastasCenas(slug).map(medir)) });
+
+const CAMPOS_GERADOS = ["audio", "audioHash", "palavras", "audioFrom", "audioDelay"] as const;
+function apagar(slug: string, alvos: string[]) {
+  const antes = gerados(slug);
+  if (alvos.includes("video")) for (const v of videos(slug)) rmSync(`out/${v.nome}`, { force: true });
+  if (alvos.includes("cenas")) {
+    for (const d of pastasCenas(slug)) rmSync(d, { recursive: true, force: true });
+    // o roteiro volta ao estado "só autoral": remove os campos de áudio gerados (a voz os recria)
+    const f = `src/data/${slug}.json`, r = existsSync(f) ? lerJson<Roteiro & { cenas: Record<string, unknown>[] }>(f) : null;
+    if (r && r.cenas.some((c) => CAMPOS_GERADOS.some((k) => k in c))) {
+      for (const c of r.cenas) for (const k of CAMPOS_GERADOS) delete c[k];
+      writeFileSync(f, JSON.stringify(r, null, 1));
+    }
+  }
+  const depois = gerados(slug);
+  return { arquivos: antes.video.arquivos + antes.cenas.arquivos - depois.video.arquivos - depois.cenas.arquivos, bytes: antes.video.bytes + antes.cenas.bytes - depois.video.bytes - depois.cenas.bytes };
 }
 
 // ---------- execução do pipeline ----------
@@ -147,7 +176,7 @@ http.createServer(async (req, res) => {
       writeFileSync(f, `${titulo.trim().toUpperCase()}\n\n${texto.trim().replace(/\r/g, "")}\n`);
       return json(res, 201, { slug });
     }
-    let m = p.match(/^\/api\/historias\/([a-z0-9-]+)(\/txt|\/etapa)?$/);
+    let m = p.match(/^\/api\/historias\/([a-z0-9-]+)(\/txt|\/etapa|\/apagar)?$/);
     if (m) {
       const h = achar(m[1]);
       if (!h) return json(res, 404, { erro: "história não encontrada" });
@@ -158,6 +187,12 @@ http.createServer(async (req, res) => {
         if (typeof texto !== "string" || !texto.trim()) return json(res, 400, { erro: "texto vazio" });
         writeFileSync(h.txt, texto.endsWith("\n") ? texto : texto + "\n");
         return json(res, 200, detalhe(h));
+      }
+      if (m[2] === "/apagar" && req.method === "POST") {
+        const { alvos } = await corpo(req);
+        if (!Array.isArray(alvos) || !alvos.length || !alvos.every((a) => a === "video" || a === "cenas")) return json(res, 400, { erro: "alvos inválidos" });
+        if ([...jobs.values()].some((j) => j.slug === h.slug && j.status === "rodando")) return json(res, 409, { erro: "há uma etapa rodando para esta história" });
+        return json(res, 200, { apagado: apagar(h.slug, alvos), historia: detalhe(h) });
       }
       if (m[2] === "/etapa" && req.method === "POST") {
         const { etapa, cena, force } = await corpo(req);
